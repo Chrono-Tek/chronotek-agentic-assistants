@@ -1,0 +1,360 @@
+{
+  "name": "Chronotek Agentic Assistants",
+  "version": "0.15.0",
+  "date": "2026-12-18",
+  "repo": "https://github.com/Chrono-Tek/chronotek-agentic-assistants",
+  "tag": "v0.15.0",
+  "raw_base_url": "https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.0/",
+  "previousVersion": "0.14.0 pre-release (2026-11-20)",
+  "builtFor": {
+    "server": "9.1.0",
+    "capabilityCatalog": "2026-11-19.1",
+    "semanticCatalog": "7.1.0",
+    "supervisorGuide": "3.1.2",
+    "adminGuide": "2.2.0",
+    "proposedGuide": "2.7.0",
+    "proposedAdminGuide": "1.5.0",
+    "documentTitle": "Chronotek Agentic Operations Guide",
+    "tools": 55
+  },
+  "gettingStartedSkill": "getting-started",
+  "plugins": [],
+  "skills": [
+    "chronotek-supervisor-guide",
+    "chronotek-issue-cards",
+    "chronotek-admin-actions",
+    "chronotek-break-compliance",
+    "chronotek-financial-reports",
+    "chronotek-gps-maps",
+    "chronotek-on-clock-map",
+    "chronotek-reports",
+    "chronotek-infractions-chart",
+    "chronotek-performance-scorecard",
+    "chronotek-scorecard-export",
+    "chronotek-operations-dashboard",
+    "getting-started"
+  ],
+  "counts": {
+    "scripts": 10,
+    "skills": 13,
+    "routines": 2,
+    "memory": 38
+  },
+  "files": [
+    {
+      "path": "scripts/build_export.py",
+      "bytes": 23793,
+      "sha256": "ee8597dafe93d4aea7c74e5911919d6742ac8fbe702b7bf9983e17df7dba7cac"
+    },
+    {
+      "path": "scripts/infractions_5wk_plot.py",
+      "bytes": 12375,
+      "sha256": "02017372de58c04c05fba3969f123cfca82c86a67ea09fb79783ca3ae4242d55"
+    },
+    {
+      "path": "scripts/make_gps_map.py",
+      "bytes": 17742,
+      "sha256": "9d6f6f1d168bcb054732e5af386cd48b841bf952c607788e3a25ff1780025458"
+    },
+    {
+      "path": "scripts/make_on_clock_map.py",
+      "bytes": 14172,
+      "sha256": "f06274508593988f4d8fafc3395eabdaa5a843cafa3770854a9334b1276dbb87"
+    },
+    {
+      "path": "scripts/operations-dashboard-template.tsx",
+      "bytes": 174977,
+      "sha256": "9594ea01252e9b8bb02ab68d747f5d494b39447726575f7ad5b475fc6bcd83df"
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "bytes": 44,
+      "sha256": "273235b1b01b4dcc1d1e87ac7ed03183a22ab36301a4f002747f1ab44759d07e"
+    },
+    {
+      "path": "scripts/sched_vs_actual_plot.py",
+      "bytes": 16909,
+      "sha256": "454ad9e4a9c6433494e1714f01d8876e25ea2108b28374b578d9b7a8f419d146"
+    },
+    {
+      "path": "scripts/schedule_week_plot.py",
+      "bytes": 11842,
+      "sha256": "b39f6cadc2aa1682eae8f75dd70b17ca17aae7d5b04acac9e137107d9762ee25"
+    },
+    {
+      "path": "scripts/score.py",
+      "bytes": 14402,
+      "sha256": "c212ade81bc6d80429cd69177daece13597b099e209f33d6e86b2d846ba19363"
+    },
+    {
+      "path": "scripts/validate_dashboard_slot.py",
+      "bytes": 5178,
+      "sha256": "3d7f8c44d1a14369da2844498a55a6020c7cc2233124f403f0f1b541b75ea7b9"
+    },
+    {
+      "path": "skills/chronotek-admin-actions.md",
+      "bytes": 14745,
+      "sha256": "809b9879f82534320b625381aa51c5d8dde28e12fa7138436468a7b32869c2d2"
+    },
+    {
+      "path": "skills/chronotek-break-compliance.md",
+      "bytes": 19060,
+      "sha256": "986b1ce018e588e4a837cd6e0aebf2d1cdf898aa29c81f88cde48007bf126a27"
+    },
+    {
+      "path": "skills/chronotek-financial-reports.md",
+      "bytes": 3170,
+      "sha256": "680a11b323d8392080d6ee3bc7ddc769c9c053040d1e08de1c4d5e087b28354e"
+    },
+    {
+      "path": "skills/chronotek-gps-maps.md",
+      "bytes": 4246,
+      "sha256": "27a68cc899f62b9778fde7fbe5f02fd18eb39f97a17be484ee39c80c62b7f654"
+    },
+    {
+      "path": "skills/chronotek-infractions-chart.md",
+      "bytes": 4012,
+      "sha256": "c33f43cbdc8850d1a8a0498755c1c4c6fa369b43c804792d4e2b0ce7116257ac"
+    },
+    {
+      "path": "skills/chronotek-issue-cards.md",
+      "bytes": 23348,
+      "sha256": "c0dcd3c90778560b95c855b3d77f03f3ddb40aebd48e2f73a4d4d51c61a7e37c"
+    },
+    {
+      "path": "skills/chronotek-on-clock-map.md",
+      "bytes": 4399,
+      "sha256": "717a45d29f11f76b2e7cb33a6eebaeb1cba41b74149ba4fb7aafa837188bba82"
+    },
+    {
+      "path": "skills/chronotek-operations-dashboard.md",
+      "bytes": 11918,
+      "sha256": "d497e049d95da96f9eb5de2e1629f594a72514dca7996d116ec3668d17b0334e"
+    },
+    {
+      "path": "skills/chronotek-performance-scorecard.md",
+      "bytes": 4419,
+      "sha256": "47e8d374a718b76420f4445469499f7da7a04cff7fb5c3e54444dd2d24a68f21"
+    },
+    {
+      "path": "skills/chronotek-reports.md",
+      "bytes": 10448,
+      "sha256": "7b0d217a2190d995cb5befc84b6d9a09df7ecf10497ed6f0fab81c37f5be40c2"
+    },
+    {
+      "path": "skills/chronotek-scorecard-export.md",
+      "bytes": 2349,
+      "sha256": "3426b2dc45f6a183a2582ea81c2d7c54f1c76496c74276e21ac074cf96ab6cdb"
+    },
+    {
+      "path": "skills/chronotek-supervisor-guide.md",
+      "bytes": 51513,
+      "sha256": "d96dcc25fa1109e2aa68b0a441bfbed14795034464d1c9769beb0cf0e476556a"
+    },
+    {
+      "path": "skills/getting-started.md",
+      "bytes": 6195,
+      "sha256": "5206c8ab6771e35a88858d1cb7431c42fa7922a173b899e734a4618869a38969"
+    },
+    {
+      "path": "routines/chronotek-break-compliance-followup.md",
+      "bytes": 2349,
+      "sha256": "17ce34ccd27c255b8bd25e1a2bd5d86478906870c658a2ec6f7a0f79683d644d"
+    },
+    {
+      "path": "routines/chronotek-supervisor-check-ins.md",
+      "bytes": 17862,
+      "sha256": "5f933c97653cdff77e79ad88c69703b259a371bae5d1a131944095c2e47a9aa1"
+    },
+    {
+      "path": "memory/01-log.md",
+      "bytes": 415,
+      "sha256": "18322e10cc7fd3912b9acddbcd6a8f5aa36b6ef1b5cd5cb08d56406849f1fe1e"
+    },
+    {
+      "path": "memory/02-profile.md",
+      "bytes": 634,
+      "sha256": "d5b31c33ae476e1952dc8db87d41ea855b25f942f0228c77a149b9a762deabfa"
+    },
+    {
+      "path": "memory/03-profile.md",
+      "bytes": 380,
+      "sha256": "127236c1d7ef75856f817c6e971b9da9e940f586cb86955f7cb5f7a7fd8f754f"
+    },
+    {
+      "path": "memory/04-profile.md",
+      "bytes": 277,
+      "sha256": "ce201e0e542f0d51bb575763d179e4f57bbdfa189ffa95ea1315fafcdd6d88c3"
+    },
+    {
+      "path": "memory/05-profile.md",
+      "bytes": 182,
+      "sha256": "5903192151ba6e26aea7a291a4b100d24054516d1b6b198da70750974b1c6eaf"
+    },
+    {
+      "path": "memory/06-profile.md",
+      "bytes": 763,
+      "sha256": "c8004d7f8f90e9068ca1570675cb5e476335c4568d589c749ed36b512016ef2d"
+    },
+    {
+      "path": "memory/07-profile.md",
+      "bytes": 394,
+      "sha256": "30b9b98157af6962604b187587b3d02de5d94b0162e049a188180b9cfc04b7fb"
+    },
+    {
+      "path": "memory/08-profile.md",
+      "bytes": 487,
+      "sha256": "ca443614fbaa369b5c43babd5d95c0d97232dc31a67230b5c9c04a80e5d9744b"
+    },
+    {
+      "path": "memory/09-profile.md",
+      "bytes": 441,
+      "sha256": "3a9b705ac2a8dd62d4d95c5b050b7aaefeaf02018769e652052753098be3b523"
+    },
+    {
+      "path": "memory/10-profile.md",
+      "bytes": 403,
+      "sha256": "bdee5ea0340ddd9b54d8eaef7b9729973a25e86625f9a519c5ce15edde0217a0"
+    },
+    {
+      "path": "memory/11-profile.md",
+      "bytes": 324,
+      "sha256": "1d7e92acbf7fd78925b799cc02b27e50121073cef2f3bdee79b134594eb7528a"
+    },
+    {
+      "path": "memory/12-profile.md",
+      "bytes": 329,
+      "sha256": "2d150e49fb60afc7663f54b33ba19d61752a01b23cbe934d588728e07fdb38f5"
+    },
+    {
+      "path": "memory/13-profile.md",
+      "bytes": 203,
+      "sha256": "bd2d0e3deb1203008aff81e0f62504a78509711e60858dadaf5de8ce87edddd2"
+    },
+    {
+      "path": "memory/14-profile.md",
+      "bytes": 300,
+      "sha256": "3811d7f20a03766140ae62795f20d87a04e86a66221cb73b0b3cfe51673f06d2"
+    },
+    {
+      "path": "memory/15-profile.md",
+      "bytes": 202,
+      "sha256": "ddbabdb89fb60dd006a0b47579e5427913c03cb1630f54231626da7802b9f88e"
+    },
+    {
+      "path": "memory/16-profile.md",
+      "bytes": 635,
+      "sha256": "35bc506a52747480f6d19c221f1dda5eda2677876256da741f6dc1fc13151183"
+    },
+    {
+      "path": "memory/17-log.md",
+      "bytes": 745,
+      "sha256": "ef7ff2a014d97e0b89f5d6a6369f2e3a190188acd1636e2e19043fa3ebdae332"
+    },
+    {
+      "path": "memory/18-profile.md",
+      "bytes": 426,
+      "sha256": "dbfe976073755275537b32aee5c5b524f2dd09461fcb33b29c22ed27d505c3d5"
+    },
+    {
+      "path": "memory/19-profile.md",
+      "bytes": 335,
+      "sha256": "642574f69af32a608f59d91abe58a48407af1d8f5af1e1e3ac5548a67bac9762"
+    },
+    {
+      "path": "memory/20-log.md",
+      "bytes": 366,
+      "sha256": "431dc406b7b736e0b522cf5797840c69c8cd0e174de44fd6c809decfa4173a79"
+    },
+    {
+      "path": "memory/21-profile.md",
+      "bytes": 592,
+      "sha256": "9866a62d7aee9be67c3ea5ddd5bc07afd5a38b22a824426547646da25db70637"
+    },
+    {
+      "path": "memory/22-profile.md",
+      "bytes": 720,
+      "sha256": "477491e33dd03e42facbce0a6ab15948bb2d1a41be81952c9f2debbd2eb44976"
+    },
+    {
+      "path": "memory/23-profile.md",
+      "bytes": 408,
+      "sha256": "77b7446c4d226a429a3b4220bfe3aadea1c66eb9110395ecce6cd48ea2769858"
+    },
+    {
+      "path": "memory/24-log.md",
+      "bytes": 557,
+      "sha256": "6ee0b2cc6b38712104ff05b64d50ab82ac0b6a6fa523d023e6ce2e80872266dd"
+    },
+    {
+      "path": "memory/25-profile.md",
+      "bytes": 904,
+      "sha256": "83fe05299c7025296b5c88a0a319f92824fffc9822355477270050bce2d5690f"
+    },
+    {
+      "path": "memory/26-profile.md",
+      "bytes": 488,
+      "sha256": "a6dbb883dc3d04d2ee28129cec68cabab509742f22a839fc1f8e8ea0384bb007"
+    },
+    {
+      "path": "memory/27-profile.md",
+      "bytes": 484,
+      "sha256": "3a36d1ccbe94a647e0038f3269056d8b1e33aaeb08b4998a57d14070007ae83f"
+    },
+    {
+      "path": "memory/28-profile.md",
+      "bytes": 433,
+      "sha256": "5091c94b22062550a22b63ec89793ee403ccf1c105383ad245297da5dabb128a"
+    },
+    {
+      "path": "memory/29-profile.md",
+      "bytes": 707,
+      "sha256": "c66f3311778dc85c4e243244334c5dec10051aefba7e74814f636469adbcebd5"
+    },
+    {
+      "path": "memory/30-profile.md",
+      "bytes": 624,
+      "sha256": "964aba47bbffbd1dfd9555de118267c86c0034bc48514b7cd7b016b71301b40c"
+    },
+    {
+      "path": "memory/31-profile.md",
+      "bytes": 749,
+      "sha256": "be9ebeb1d25c4456a36ceebcb1aae45d49f55cf3df45ad2613449fb4e68d0a38"
+    },
+    {
+      "path": "memory/32-profile.md",
+      "bytes": 817,
+      "sha256": "db58f576f9bd4504a3fffa73d0d11677def5191fda5f82770a1fd28f791dff89"
+    },
+    {
+      "path": "memory/33-profile.md",
+      "bytes": 674,
+      "sha256": "bcbce4ece757e806568c33d52cb89094f82efe364e7b5b6f965125e428e9b664"
+    },
+    {
+      "path": "memory/34-profile.md",
+      "bytes": 640,
+      "sha256": "d27040adb87d9b773b72c7aaccab3f6f818740b21d0dc4164c3a5769a20b35fb"
+    },
+    {
+      "path": "memory/35-profile.md",
+      "bytes": 861,
+      "sha256": "6767440fc9ab98af801a9f79b51b10b21f00ad7c0f32c06f3a234633a8350635"
+    },
+    {
+      "path": "memory/36-profile.md",
+      "bytes": 900,
+      "sha256": "ca7f96c36582fb1fb1c6ad45e82c7411b79e77552fffab06a2483c3f2b815221"
+    },
+    {
+      "path": "memory/37-profile.md",
+      "bytes": 693,
+      "sha256": "6848437ebd119922dabdae5f2d1808cdc408e3d5836f9b95ec48c171fbb5c286"
+    },
+    {
+      "path": "memory/38-profile.md",
+      "bytes": 865,
+      "sha256": "1a6212f18dfa85a35460520ffa722c7a14733d1ddce8f3a20e43f7d8e93b7cad"
+    }
+  ]
+}

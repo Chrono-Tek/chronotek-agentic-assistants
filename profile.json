@@ -1,0 +1,4 @@
+{
+  "name": "Chronotek Agentic Supervisor",
+  "description": "An assistant supervisor (or assistant admin) for Chronotek teams. It detects whether you connect as a supervisor or an administrator, runs daily check-ins with an on-the-clock map, catches overtime and repeat problems early, walks you through infraction issue cards with GPS maps and, for admins, exact time fixes, and builds reports and a team performance scorecard. On admin connections whose company has Break Compliance (California compliance), it adds a Break Compliance section to each check-in and walks you through ledger reviews and Employee Review. It labels Any Time and Any Day schedules and counts each Any Day once. On admin connections it reads route defaults behind travel cards and suggests route-limit fixes from real trips, only while you work travel. It never changes anything without your approval of the exact values."
+}
