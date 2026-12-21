@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.15.1 (2026-12-21)
+
+Patch release on 0.15.0. Only the Operations Dashboard Page template changes; skills, routines, memories and scripts are otherwise unchanged apart from the pinned tag.
+
+- **Operations Dashboard: mobile-only layout (`scripts/operations-dashboard-template.tsx`).** Every change applies only when the Page is narrower than 820 px (`w < 820`); the desktop / laptop / external-monitor layout (820 px and wider, the fixed 1440x740 board) is unchanged.
+  - **Outer grid and tiles.** A module-level `MOBILE` flag (set by App from `w < 820`) makes the 6 KPI cards span one column each in the 2-column mobile grid and every major tile span the full width (`1 / -1`).
+  - **KPI cards.** Value/delta rows and legend rows wrap instead of clipping on a narrow screen.
+  - **Header and Refresh.** The title stays on one line, metadata wraps beneath it, and the Notes pill and Refresh button sit on a right-aligned row.
+  - **Scheduled vs. Actual (coverage by job).** Each job name moves onto its own line above the bar and hours.
+  - **Repeat offenders heatmap.** Compact `minmax(0, 1fr) repeat(4, 34px) 36px 36px` columns with wrapping names, so it fits about 375-412 px wide without clipping.
+  - **California Compliance and Travel tiles.** The side-by-side two-column split stacks vertically, with a top divider instead of a left divider.
+  - **Detail modal.** On mobile it is fixed to the viewport with 12 px padding and scrolls inside, so it opens correctly even when the Page is scrolled down.
+- **Pinned tag.** Pinned URLs in `skills/`, `SETUP_PROMPT.md`, `README.md` and `raw_base_url` in `manifest.json` now point to `v0.15.1`; `manifest.json` hashes and sizes were recomputed.
+
 ## 0.15.0 (2026-12-18)
 
 - **New skill: `chronotek-operations-dashboard` (AI Admin connections only).** Sets up, refreshes, and maintains the single-screen dark-mode Chronotek Operations Dashboard Page (Waves 1–3 approve-first actions: infraction fixes & reviews, California Break Compliance reviews & Employee Review transitions, shift reassignment, assisted clock-out, supervisor-first contextual messaging, and live GPS threshold / travel route tuning).

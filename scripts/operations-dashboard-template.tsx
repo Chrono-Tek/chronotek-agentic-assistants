@@ -86,7 +86,10 @@ function Swatch({ c, label }: { c: string; label: string }) {
   );
 }
 
-function Tile({ title, span, right, icon, onClick, children }: { title: string; span: number; right?: ReactNode; icon?: ReactNode; onClick?: () => void; children: ReactNode }) {
+// Mobile layout flag (w < 820). Set by App during render before any child renders; always false on desktop.
+let MOBILE = false;
+
+function Tile({ title, span, right, icon, onClick, children, kpi }: { title: string; span: number; right?: ReactNode; icon?: ReactNode; onClick?: () => void; children: ReactNode; kpi?: boolean }) {
   const [hv, setHv] = useState(false);
   const [fk, setFk] = useState(false);
   return (
@@ -99,7 +102,7 @@ function Tile({ title, span, right, icon, onClick, children }: { title: string; 
       onMouseLeave={onClick ? () => setHv(false) : undefined}
       onFocus={onClick ? () => setFk(KBD) : undefined}
       onBlur={onClick ? () => setFk(false) : undefined}
-      style={{ outline: "none", boxShadow: fk ? "0 0 0 2px " + C.blue : undefined, gridColumn: "span " + span, background: hv && onClick ? C.fill : C.tile, border: "1px solid " + (hv && onClick ? C.mute : C.strong), borderRadius: 14, padding: "10px 12px", display: "flex", flexDirection: "column", minHeight: 0, minWidth: 0, overflow: "hidden", cursor: onClick ? "pointer" : undefined }}
+      style={{ outline: "none", boxShadow: fk ? "0 0 0 2px " + C.blue : undefined, gridColumn: MOBILE ? (kpi ? "span 1" : "1 / -1") : "span " + span, background: hv && onClick ? C.fill : C.tile, border: "1px solid " + (hv && onClick ? C.mute : C.strong), borderRadius: 14, padding: "10px 12px", display: "flex", flexDirection: "column", minHeight: 0, minWidth: 0, overflow: "hidden", cursor: onClick ? "pointer" : undefined }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 18, marginBottom: 4, gap: 8 }}>
         <div style={{ fontSize: 11, letterSpacing: 1, textTransform: "uppercase", color: C.mute, fontWeight: 600, whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 6 }}>{icon}{title}</div>
@@ -163,10 +166,10 @@ function MiniCols({ v }: { v: number[] }) {
 
 function Kpi({ label, value, valueColor, delta, onClick, children }: { label: string; value: string; valueColor?: string; delta?: string; onClick?: () => void; children: ReactNode }) {
   return (
-    <Tile title={label} span={2} onClick={onClick}>
-      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 6 }}>
+    <Tile title={label} span={2} onClick={onClick} kpi>
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 6, flexWrap: MOBILE ? "wrap" : undefined }}>
         <div style={{ fontSize: 32, fontWeight: 700, lineHeight: 1.05, color: valueColor || C.text }}>{value}</div>
-        {delta && <div style={{ fontSize: 12, color: C.mute }}>{delta}</div>}
+        {delta && <div style={{ fontSize: 12, color: C.mute, whiteSpace: MOBILE ? "normal" : undefined }}>{delta}</div>}
       </div>
       <div style={{ marginTop: "auto", paddingTop: 4 }}>{children}</div>
     </Tile>
@@ -2336,8 +2339,8 @@ function Detail({ d, panel, ctl, onClose }: { d: Data; panel: PanelT; ctl: Ctl; 
   const tmx = /(\d{1,2}:\d{2} [AP]M)/.exec(D.asOf);
   const sub = (gone > 0 ? Math.max(0, panel.total - gone) + (panel.total - gone === 1 ? " item" : " items") + " · times {{TZ_ABBR}}" : panel.sub) + (usingFallback(d) ? " · Showing saved detail from " + (tmx ? tmx[1] : D.asOf) : "") + (ctl.updating ? " · Updating" : "");
   return (
-    <div onClick={onClose} style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000 }}>
-      <div onClick={(ev: { stopPropagation: () => void }) => ev.stopPropagation()} style={{ width: "min(560px, 94%)", maxHeight: "86%", background: C.tile, border: "1px solid " + C.strong, borderRadius: 16, display: "flex", flexDirection: "column", overflow: "hidden", boxShadow: "0 12px 40px rgba(0,0,0,0.5)", color: C.text, fontFamily: "inherit" }}>
+    <div onClick={onClose} style={MOBILE ? { position: "fixed", inset: 0, top: 0, left: 0, right: 0, bottom: 0, padding: 12, boxSizing: "border-box", background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000 } : { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000 }}>
+      <div onClick={(ev: { stopPropagation: () => void }) => ev.stopPropagation()} style={{ width: MOBILE ? "100%" : "min(560px, 94%)", maxWidth: MOBILE ? 560 : undefined, maxHeight: MOBILE ? "100%" : "86%", background: C.tile, border: "1px solid " + C.strong, borderRadius: 16, display: "flex", flexDirection: "column", overflow: "hidden", boxShadow: "0 12px 40px rgba(0,0,0,0.5)", color: C.text, fontFamily: "inherit" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "10px 8px 6px 16px", borderBottom: "1px solid " + C.line }}>
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 16, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{panel.title}</div>
@@ -2452,13 +2455,13 @@ function board(d: Data, refresh: ReactNode, mobile: boolean, ctl: Ctl) {
   const asOfTime = tm ? tm[1] : d.asOf;
   return (
     <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr 1fr" : "repeat(12, 1fr)", gridTemplateRows: mobile ? undefined : "48px 112px 1fr 1fr 16px", gap: 8, padding: 10, boxSizing: "border-box", height: mobile ? undefined : 740, width: mobile ? "100%" : 1440 }}>
-      <div style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", minHeight: 44 }}>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
-          <div style={{ fontSize: 20, fontWeight: 700 }}>Chronotek Operations Dashboard</div>
+      <div style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", minHeight: 44, rowGap: mobile ? 6 : undefined, padding: mobile ? "2px 2px 0" : undefined }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 12, flexWrap: "wrap", rowGap: mobile ? 2 : undefined, minWidth: 0 }}>
+          <div style={{ fontSize: 20, fontWeight: 700, whiteSpace: mobile ? "nowrap" : undefined }}>Chronotek Operations Dashboard</div>
           <div style={{ fontSize: 12, color: C.mute }}>{d.region + " · " + d.weekLabel}</div>
           <div style={{ fontSize: 12, color: C.text }}>{d.asOf}</div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginLeft: mobile ? "auto" : undefined }}>
           <div title={d.notes.join("\n")} style={{ fontSize: 11, color: C.mute, border: "1px solid " + C.strong, borderRadius: 999, padding: "4px 10px", background: C.fill }}>{"Notes " + d.notes.length}</div>
           {refresh}
         </div>
@@ -2466,17 +2469,17 @@ function board(d: Data, refresh: ReactNode, mobile: boolean, ctl: Ctl) {
 
       <Kpi onClick={kp("onClock", "On the clock")} label="On the clock" value={String(H.onClock)} delta={"of " + H.peopleToday + " scheduled"}>
         <Seg parts={[{ v: H.onClock, c: C.blue }, { v: Math.max(0, H.peopleToday - H.onClock), c: C.rest }]} />
-        <div style={{ display: "flex", gap: 10, marginTop: 4 }}><Swatch c={C.blue} label="On clock" /><Swatch c={C.rest} label="Not on clock" /></div>
+        <div style={{ display: "flex", gap: 10, marginTop: 4, flexWrap: MOBILE ? "wrap" : undefined, rowGap: MOBILE ? 2 : undefined }}><Swatch c={C.blue} label="On clock" /><Swatch c={C.rest} label="Not on clock" /></div>
       </Kpi>
       <Kpi onClick={kp("shiftsToday", "Shifts today")} label="Shifts today" value={String(H.shiftsToday)} delta={shiftsDelta}>
         <Seg parts={[{ v: tot("done"), c: C.blue }, { v: tot("onClock"), c: C.cyan }, { v: tot("awaiting") + tot("pastEnd"), c: C.amber }, { v: tot("upcoming"), c: C.gray }, { v: tot("anyTime"), c: C.rest }]} />
-        <div style={{ display: "flex", gap: 12, marginTop: 4, flexWrap: "nowrap", whiteSpace: "nowrap" }}>
+        <div style={{ display: "flex", gap: 12, marginTop: 4, flexWrap: MOBILE ? "wrap" : "nowrap", whiteSpace: "nowrap", rowGap: MOBILE ? 2 : undefined }}>
           <Dot c={C.blue} n={tot("done")} tip={"Done: " + tot("done")} /><Dot c={C.cyan} n={tot("onClock")} tip={"On the clock: " + tot("onClock")} /><Dot c={C.amber} n={tot("awaiting") + tot("pastEnd")} tip={"Not clocked in: " + (tot("awaiting") + tot("pastEnd"))} /><Dot c={C.gray} n={tot("upcoming")} tip={"Later today: " + tot("upcoming")} /><Dot c={C.rest} n={tot("anyTime")} tip={"Any Time: " + tot("anyTime")} />
         </div>
       </Kpi>
       <Kpi onClick={kp("notClockedIn", "Not clocked in")} label="Not clocked in" value={String(H.notClockedIn)} valueColor={H.notClockedIn > 0 ? C.amber : C.text} delta={"Yesterday missed " + H.yesterday.missed}>
         <Seg parts={[{ v: tot("awaiting"), c: C.amber }, { v: tot("pastEnd"), c: C.red }]} />
-        <div style={{ display: "flex", gap: 10, marginTop: 4 }}><Swatch c={C.amber} label={"In window " + tot("awaiting")} /><Swatch c={C.red} label={"Past end " + tot("pastEnd")} /></div>
+        <div style={{ display: "flex", gap: 10, marginTop: 4, flexWrap: MOBILE ? "wrap" : undefined, rowGap: MOBILE ? 2 : undefined }}><Swatch c={C.amber} label={"In window " + tot("awaiting")} /><Swatch c={C.red} label={"Past end " + tot("pastEnd")} /></div>
       </Kpi>
       <Kpi onClick={kp("alerts", "Alerts to review")} label="Alerts to review" value={ctl.updating ? "…" : String(H.alertsToReview)} delta={ctl.updating ? "Updating" : "+" + H.missedShifts + " missed shifts"}>
         <Spark v={W.map((w) => w.unresolved)} color={C.blue} />
@@ -2488,7 +2491,7 @@ function board(d: Data, refresh: ReactNode, mobile: boolean, ctl: Ctl) {
       </Kpi>
       <Kpi onClick={kp("overtimeEarned", "Overtime earned")} label="Overtime earned (h)" value={hh(H.otEarnedMin)} delta={H.otUnresolvedPeople > 0 ? H.otUnresolvedPeople + " not computable" : ""}>
         <Seg parts={[{ v: Math.max(0, d.overtime.employees.length - H.otUnresolvedPeople), c: C.blue }, { v: H.otUnresolvedPeople, c: C.rest }]} />
-        <div style={{ display: "flex", gap: 10, marginTop: 4 }}><Swatch c={C.blue} label="Computed" /><Swatch c={C.rest} label="Unresolved time" /></div>
+        <div style={{ display: "flex", gap: 10, marginTop: 4, flexWrap: MOBILE ? "wrap" : undefined, rowGap: MOBILE ? 2 : undefined }}><Swatch c={C.blue} label="Computed" /><Swatch c={C.rest} label="Unresolved time" /></div>
       </Kpi>
 
       <Tile
@@ -2573,13 +2576,13 @@ function board(d: Data, refresh: ReactNode, mobile: boolean, ctl: Ctl) {
       <Tile title="Coverage by job (h)" span={4} right={<><Swatch c={C.gray} label="Scheduled" /><Swatch c={C.blue} label="Worked" /></>}>
         <div style={{ display: "flex", flexDirection: "column", gap: 5, flex: 1, justifyContent: "space-between" }}>
           {jobs.map((j, i) => (
-            <div key={i} style={{ display: "grid", gridTemplateColumns: "200px 1fr 70px", alignItems: "center", gap: 8, fontSize: 12 }}>
-              <div style={{ lineHeight: 1.15, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" } as CSSProperties}>{j.job}</div>
+            <div key={i} style={mobile ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: 10, rowGap: 3, fontSize: 12 } : { display: "grid", gridTemplateColumns: "200px 1fr 70px", alignItems: "center", gap: 8, fontSize: 12 }}>
+              <div style={mobile ? { gridColumn: "1 / -1", lineHeight: 1.2, overflowWrap: "anywhere" } : { lineHeight: 1.15, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" } as CSSProperties}>{j.job}</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
                 <div style={{ height: 6, borderRadius: 3, background: C.gray, width: (j.schedMin / maxSched) * 100 + "%", minWidth: 2 }} />
                 <div style={{ height: 6, borderRadius: 3, background: C.blue, width: (j.actualMin / maxSched) * 100 + "%", minWidth: 2 }} />
               </div>
-              <div style={{ textAlign: "right", color: C.mute }}>{hh(j.actualMin) + " / " + hh(j.schedMin)}</div>
+              <div style={{ textAlign: "right", color: C.mute, whiteSpace: mobile ? "nowrap" : undefined }}>{hh(j.actualMin) + " / " + hh(j.schedMin)}</div>
             </div>
           ))}
         </div>
@@ -2613,7 +2616,7 @@ function board(d: Data, refresh: ReactNode, mobile: boolean, ctl: Ctl) {
         const bcUpd = ctl.updating && ctl.updatingKey === "bcReview";
         return (
         <Tile title="California Compliance" span={4} onClick={bcGrp ? () => ctl.open("Break compliance", bcGrp, revExtra(bcGrp)) : undefined} right={<span style={{ fontSize: 10, color: C.mute }}>{bcUpd ? "Updating" : "Week to date"}</span>}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.15fr", gap: 14, flex: 1, minHeight: 0 }}>
+          <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : "1fr 1.15fr", gap: 14, flex: 1, minHeight: 0 }}>
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: 0 }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 {[{ k: "Violations", cur: d.compliance.thisWeek.violations, prev: d.compliance.lastWeekSameDays.violations }, { k: "Exceptions", cur: d.compliance.thisWeek.exceptions, prev: d.compliance.lastWeekSameDays.exceptions }].map((m, i) => {
@@ -2634,7 +2637,7 @@ function board(d: Data, refresh: ReactNode, mobile: boolean, ctl: Ctl) {
                 <span title="Ledgers needing employee or timecard action this week">{"Action: " + (bcUpd ? "…" : d.compliance.thisWeek.actionPending)}</span>
               </div>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: 0, borderLeft: "1px solid " + C.line, paddingLeft: 12 }}>
+            <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: 0, borderLeft: mobile ? undefined : "1px solid " + C.line, paddingLeft: mobile ? 0 : 12, borderTop: mobile ? "1px solid " + C.line : undefined, paddingTop: mobile ? 8 : undefined, gap: mobile ? 6 : undefined }}>
               <svg viewBox="0 0 220 74" width="100%" height={74} style={{ display: "block" }}>
                 {d.compliance.weeks.map((w, g) => {
                   const mx = Math.max(1, ...d.compliance!.weeks.map((x) => Math.max(x.violations, x.exceptions)));
@@ -2698,7 +2701,7 @@ function board(d: Data, refresh: ReactNode, mobile: boolean, ctl: Ctl) {
               <div style={{ color: C.mute, fontSize: 13 }}>No travel approvals in this window</div>
             </div>
           ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.15fr", gap: 14, flex: 1, minHeight: 0 }}>
+          <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : "1fr 1.15fr", gap: 14, flex: 1, minHeight: 0 }}>
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: 0 }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <div title="Unresolved travel approvals waiting for review">
@@ -2718,7 +2721,7 @@ function board(d: Data, refresh: ReactNode, mobile: boolean, ctl: Ctl) {
                 <span title="Travel approvals last week">{"Last week: " + wkCounts[2]}</span>
               </div>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: 0, borderLeft: "1px solid " + C.line, paddingLeft: 12 }}>
+            <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: 0, borderLeft: mobile ? undefined : "1px solid " + C.line, paddingLeft: mobile ? 0 : 12, borderTop: mobile ? "1px solid " + C.line : undefined, paddingTop: mobile ? 8 : undefined, gap: mobile ? 6 : undefined }}>
               <svg viewBox="0 0 220 74" width="100%" height={74} style={{ display: "block" }}>
                 {wkCounts.map((v, g) => {
                   const hv = (v / mx) * 42;
@@ -2755,15 +2758,15 @@ function board(d: Data, refresh: ReactNode, mobile: boolean, ctl: Ctl) {
 
       <Tile title="Repeat offenders" span={4}>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "120px repeat(4, 1fr) 44px 44px", gap: 4, fontSize: 10, color: C.mute, alignItems: "center", minHeight: 18 }}>
+          <div style={{ display: "grid", gridTemplateColumns: mobile ? "minmax(0, 1fr) repeat(4, 34px) 36px 36px" : "120px repeat(4, 1fr) 44px 44px", gap: 4, fontSize: 10, color: C.mute, alignItems: "center", minHeight: 18 }}>
             <span />
             {W.map((w, i) => <span key={i} title={w.label} style={{ textAlign: "center", whiteSpace: "nowrap" }}>{wkMD(w.label)}</span>)}
             <span style={{ textAlign: "right" }}>Alerts</span>
             <span style={{ textAlign: "right" }}>Missed</span>
           </div>
           {lead.map((r, i) => (
-            <div key={i} style={{ display: "grid", gridTemplateColumns: "120px repeat(4, 1fr) 44px 44px", gap: 4, alignItems: "center", flex: 1, minHeight: 34, fontSize: 12 }}>
-              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 600 }}>{r.name}</span>
+            <div key={i} style={{ display: "grid", gridTemplateColumns: mobile ? "minmax(0, 1fr) repeat(4, 34px) 36px 36px" : "120px repeat(4, 1fr) 44px 44px", gap: 4, alignItems: "center", flex: 1, minHeight: 34, fontSize: 12 }}>
+              <span title={mobile ? r.name : undefined} style={mobile ? { fontWeight: 600, lineHeight: 1.15, overflowWrap: "anywhere" } : { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 600 }}>{r.name}</span>
               {r.weeks.map((v, k) => (
                 <HCell key={k} v={v} faded={k === 3} bg={"rgba(79,157,255," + (0.12 + 0.7 * (v / heatMax)).toFixed(2) + ")"} g={heatOf(D, r.name, k)} onOpen={(g) => ctl.open(r.name + " · week of " + wkMD(W[k].label), g)} />
               ))}
@@ -2818,6 +2821,7 @@ export default function App() {
     return () => window.removeEventListener("resize", measure);
   }, []);
   const mobile = w < 820;
+  MOBILE = mobile;
   const [panel, setPanel] = useState<PanelT | null>(null);
   const [hov, setHov] = useState<PanelT | null>(null);
   const [updating, setUpdating] = useState(false);
