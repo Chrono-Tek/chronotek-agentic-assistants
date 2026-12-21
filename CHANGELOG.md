@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.15.2 (2026-12-21)
+
+Patch release on 0.15.1. Removes the leftover debugging/testing prompt for an MCP tool call count at the end of check-ins. The internal call-volume log file (`chronotek/logs/mcp-calls.jsonl`) and the rate-limit pacing rules are kept.
+
+- **Getting started (`skills/getting-started.md`).** Removed onboarding step 8, "Call-volume line. Ask whether they want a one-line "MCP calls" count at the end of each check-in (it's always logged to a file). Default: no." The following "Name" step is renumbered from 9 to 8.
+- **Supervisor guide (`skills/chronotek-supervisor-guide.md`, section 10).** "Call-volume log (optional line)" no longer says to add the "MCP calls: …" line to the check-in if the owner wants it; it now says to keep the count in the log file and never add an "MCP calls" line to the check-in.
+- **Check-in routine (`routines/chronotek-supervisor-check-ins.md`).** Step 7c no longer says to add the "MCP calls: …" line if the owner asked for it (now "Never add an "MCP calls" line to the check-in."), and the check-in Format no longer ends with "and the MCP calls line only if the owner wants it".
+- **Memory (`memory/20-log.md`).** Removed "; the "MCP calls" line appears in the check-in only if the owner wants it"; the memory now says the check-in never adds an "MCP calls" line.
+- **README (`README.md`).** "Defaults to tune with the owner" no longer lists "the MCP-calls line (off by default)".
+- **Pinned tag.** Pinned URLs in `skills/`, `SETUP_PROMPT.md`, `README.md` and `raw_base_url` in `manifest.json` now point to `v0.15.2`; `manifest.json` hashes and sizes were recomputed.
+
 ## 0.15.1 (2026-12-21)
 
 Patch release on 0.15.0. Only the Operations Dashboard Page template changes; skills, routines, memories and scripts are otherwise unchanged apart from the pinned tag.

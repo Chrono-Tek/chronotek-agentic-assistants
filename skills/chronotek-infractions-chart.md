@@ -28,8 +28,8 @@ python3 chronotek/scripts/infractions_5wk_plot.py --infractions chronotek/data/i
 5. Check the PNG visually, attach it, and offer the CSV (no ID columns unless the owner asked for them).
 
 ## Script
-The script is not embedded in this skill. Fetch `scripts/infractions_5wk_plot.py` from the pinned v0.15.1 release:
-1. Download `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.1/manifest.json`.
-2. Download `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.1/scripts/<file>` for each file above, unchanged.
+The script is not embedded in this skill. Fetch `scripts/infractions_5wk_plot.py` from the pinned v0.15.2 release:
+1. Download `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.2/manifest.json`.
+2. Download `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.2/scripts/<file>` for each file above, unchanged.
 3. Compute each downloaded file's SHA-256 and byte size and compare them with that file's entry in `manifest.json` (`files[]`, matched by `path`). If a download fails or a hash or size differs, do not run the file: tell the owner and stop.
 4. Save each verified file unchanged as `chronotek/scripts/<file>` (install `chronotek/scripts/requirements.txt` if the packages are missing). A copy already verified against this release can be reused without downloading again.
