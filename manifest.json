@@ -1,11 +1,11 @@
 {
   "name": "Chronotek Agentic Assistants",
-  "version": "0.15.2",
+  "version": "0.15.3",
   "date": "2026-12-21",
   "repo": "https://github.com/Chrono-Tek/chronotek-agentic-assistants",
-  "tag": "v0.15.2",
-  "raw_base_url": "https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.2/",
-  "previousVersion": "0.15.1 (2026-12-21)",
+  "tag": "v0.15.3",
+  "raw_base_url": "https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.3/",
+  "previousVersion": "0.15.2 (2026-12-21)",
   "builtFor": {
     "server": "9.1.0",
     "capabilityCatalog": "2026-11-19.1",
@@ -109,12 +109,12 @@
     {
       "path": "skills/chronotek-gps-maps.md",
       "bytes": 4246,
-      "sha256": "7fef980783b4c95dcf5a9a405a62c77ed581f8d1d294bedfcc8e2c63753e7c3b"
+      "sha256": "374a46500083ccad1333de3232a60104a1c59057bf8e9d8faa4674bb225558bb"
     },
     {
       "path": "skills/chronotek-infractions-chart.md",
       "bytes": 4012,
-      "sha256": "6448b0ea9cf671d19ef94f2284a649dcbc4aec70f288a3344a6624d3ec833074"
+      "sha256": "ef7da59467bf0f5af22b280c38756eff647915f00fadba530b3bf8cddef81c5e"
     },
     {
       "path": "skills/chronotek-issue-cards.md",
@@ -124,27 +124,27 @@
     {
       "path": "skills/chronotek-on-clock-map.md",
       "bytes": 4399,
-      "sha256": "9b0782f74d87194c1378b2e2d6fa2736887316cf30b59ceb34aafe0fb27fe6fa"
+      "sha256": "61d4b5fd69b3c43ca927722ed13e1751c6021bb544446a7ee47769ea6b54d490"
     },
     {
       "path": "skills/chronotek-operations-dashboard.md",
       "bytes": 11918,
-      "sha256": "fc0951372efcbf1e190e151c7cbe94104c532b4b923ba9aa41baacf6083373c1"
+      "sha256": "abf6d85cb14b8ff0c03954acd60850467a21a3bf1bdae3a5970c2f4248a39373"
     },
     {
       "path": "skills/chronotek-performance-scorecard.md",
       "bytes": 4419,
-      "sha256": "7993d72f93d7b49f317ece1e71364a578b4c217cb09f8e2dde0ea83c847ca5e7"
+      "sha256": "0b4dc7b747b0a8732483832a2dddcde57318b867f0d5a5103e85da51a73e10ea"
     },
     {
       "path": "skills/chronotek-reports.md",
       "bytes": 10448,
-      "sha256": "6b1ad82a87b3ee238c006c9b379016f7a8714e646001751b6a1b65cc5408f935"
+      "sha256": "38712b027cb6e9a885c22ab1db816690b9cc0a9d13ad7e3a07ee6c9ff6801cf8"
     },
     {
       "path": "skills/chronotek-scorecard-export.md",
       "bytes": 2349,
-      "sha256": "cec57d21303894d547c1f8ef67e85733d892a2ba98b29af6c9b651b8b56b0a7e"
+      "sha256": "d024b6d53adf3bc119a9d455bab4edfb1ce64935d59af3e39bc41887dc68f0b8"
     },
     {
       "path": "skills/chronotek-supervisor-guide.md",
@@ -153,8 +153,8 @@
     },
     {
       "path": "skills/getting-started.md",
-      "bytes": 6046,
-      "sha256": "488ee3b5b2df0103fb961bf1f4c74b2fda16dff98a40f679d7ff915d2259f0fb"
+      "bytes": 6511,
+      "sha256": "f9460d61d3b7efeb40b9e7dccf88897bad1fe597ed9b0481393eca694e79d893"
     },
     {
       "path": "routines/chronotek-break-compliance-followup.md",
@@ -168,8 +168,8 @@
     },
     {
       "path": "memory/01-log.md",
-      "bytes": 415,
-      "sha256": "18322e10cc7fd3912b9acddbcd6a8f5aa36b6ef1b5cd5cb08d56406849f1fe1e"
+      "bytes": 534,
+      "sha256": "b6da7add84d4af7e979a30941a41bc82b8d9dc2a9bd01504a5dfedffe8d7e50e"
     },
     {
       "path": "memory/02-profile.md",

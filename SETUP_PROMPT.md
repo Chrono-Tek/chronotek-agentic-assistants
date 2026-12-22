@@ -1,10 +1,10 @@
 # Setup prompt
 
-In a new Grok Bot chat, paste everything below the line. The bot downloads the template files from the pinned `v0.15.2` release.
+In a new Grok Bot chat, paste everything below the line. The bot downloads the template files from the pinned `v0.15.3` release.
 
 ---
 
-Please set yourself up as the Chronotek Agentic Supervisor template (version 0.15.2). The files are in the public repository https://github.com/Chrono-Tek/chronotek-agentic-assistants at the pinned tag `v0.15.2`. Download them from https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.2/ into a folder on your box.
+Please set yourself up as the Chronotek Agentic Supervisor template (version 0.15.3). The files are in the public repository https://github.com/Chrono-Tek/chronotek-agentic-assistants at the pinned tag `v0.15.3`. Download them from https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.3/ into a folder on your box.
 
 1. Download `manifest.json`, `README.md` and `CHANGELOG.md` and read them.
 2. Download every file listed in `manifest.json`. For each one, compute its SHA-256 and byte size and compare them with its `manifest.json` entry. If any download fails or any hash or size differs, stop and tell me which file failed; do not use it.

@@ -33,8 +33,8 @@ MAP_TILE_CONTACT="<contact>" python3 chronotek/scripts/make_gps_map.py chronotek
 4. It prints a JSON summary (files, distances outside the radius). Check the PNG visually before attaching. Use the summary's distance in the card's story; never the coordinates.
 
 ## Script
-The script is not embedded in this skill. Fetch `scripts/make_gps_map.py` from the pinned v0.15.2 release:
-1. Download `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.2/manifest.json`.
-2. Download `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.2/scripts/<file>` for each file above, unchanged.
+The script is not embedded in this skill. Fetch `scripts/make_gps_map.py` from the pinned v0.15.3 release:
+1. Download `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.3/manifest.json`.
+2. Download `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.3/scripts/<file>` for each file above, unchanged.
 3. Compute each downloaded file's SHA-256 and byte size and compare them with that file's entry in `manifest.json` (`files[]`, matched by `path`). If a download fails or a hash or size differs, do not run the file: tell the owner and stop.
 4. Save each verified file unchanged as `chronotek/scripts/<file>` (install `chronotek/scripts/requirements.txt` if the packages are missing). A copy already verified against this release can be reused without downloading again.

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.15.3 (2026-12-21)
+
+Patch release on 0.15.2. Adds the default production Chronotek MCP server URL so a new bot knows where to connect while the official marketplace connector is pending approval.
+
+- **Getting started (`skills/getting-started.md`, step 1 "Connect Chronotek").** The bot first checks whether the owner already has a Chronotek connector connected or whether an official Chronotek connector is available in the plugin marketplace. If neither applies, it connects as a custom MCP server at the production URL `https://admin.mychronotek.com/mcp` and walks the owner through adding it and signing in. A different server URL from the owner's Chronotek admin is still honored.
+- **Memory (`memory/01-log.md`).** No longer says the connector is a custom server that isn't in the plugin marketplace and that the owner supplies the URL. It now says to check for an official Chronotek connector in the plugin marketplace first and, if it is not listed yet, to connect it as a custom MCP server at `https://admin.mychronotek.com/mcp` (unless the owner's Chronotek admin provided a different server URL).
+- **Pinned tag.** Pinned URLs in `skills/`, `SETUP_PROMPT.md`, `README.md` and `raw_base_url` in `manifest.json` now point to `v0.15.3`; `manifest.json` hashes and sizes were recomputed.
+
 ## 0.15.2 (2026-12-21)
 
 Patch release on 0.15.1. Removes the leftover debugging/testing prompt for an MCP tool call count at the end of check-ins. The internal call-volume log file (`chronotek/logs/mcp-calls.jsonl`) and the rate-limit pacing rules are kept.

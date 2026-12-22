@@ -1,6 +1,6 @@
 # Chronotek Agentic Assistants
 
-Source files for the **Chronotek Agentic Supervisor / AI Admin** Grok Bot template, version **0.15.2** (release tag `v0.15.2`).
+Source files for the **Chronotek Agentic Supervisor / AI Admin** Grok Bot template, version **0.15.3** (release tag `v0.15.3`).
 
 The template sets up a Grok Bot that works as an assistant supervisor, or as an assistant admin on a company or region administrator connection, in Chronotek. It detects the role from live data, runs daily check-ins with an on-the-clock map, walks the owner through infraction issue cards with GPS maps, builds reports and a performance scorecard, adds Break Compliance (California compliance) on admin connections whose company has it, and offers an opt-in **Operations Dashboard** Page on AI Admin connections. It reads anything the connection can see and changes nothing in Chronotek without the owner's approval of the exact values.
 
@@ -27,7 +27,7 @@ The template sets up a Grok Bot that works as an assistant supervisor, or as an 
 
 Skills in the native template no longer embed script source. Instead they tell the bot to download files from this repository at a **pinned release tag**, so a later commit to `main` cannot change what an installed template runs:
 
-- Raw base URL for this release: `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.2/`
+- Raw base URL for this release: `https://raw.githubusercontent.com/Chrono-Tek/chronotek-agentic-assistants/v0.15.3/`
 - A skill that needs a script downloads `manifest.json` from that base URL, then `scripts/<file>`.
 - It computes the downloaded file's SHA-256 and byte size and compares them with the entry whose `path` is `scripts/<file>` in `manifest.json`.
 - If the download fails or the hash or size differs, the bot does not run the file; it tells the owner and stops.
@@ -39,7 +39,7 @@ To verify a checkout by hand, compare every `files[]` entry in `manifest.json` w
 
 ## Releases and tags
 
-- Each release is an annotated tag named `vMAJOR.MINOR.PATCH`, matching `version` in `manifest.json` (this release: `v0.15.2`).
+- Each release is an annotated tag named `vMAJOR.MINOR.PATCH`, matching `version` in `manifest.json` (this release: `v0.15.3`).
 - Tags are never moved or deleted once a template pins them. A fix ships as a new tag (for example `v0.15.1`).
 - The next feature release would be `v0.16.0`. In that release, update the pinned URLs inside `skills/`, `SETUP_PROMPT.md`, `README.md` and `raw_base_url` in `manifest.json` to `v0.16.0`, then recompute the hashes.
 - Before tagging: regenerate `manifest.json`, verify every hash, run `python3 -m py_compile` on every `scripts/*.py`, and check that no customer or personal data is present.
